@@ -70,8 +70,8 @@ const game = {
       buttons.addEventListener("click", (button) => {
         this.GameRules(button);
         board.addPlayInPosition(position, button);
-        board.checkingTie();
         board.settingUpPossibilities();
+        board.checkingTie();
       });
     });
   },
@@ -91,7 +91,7 @@ const display = {
     button.target.textContent = play;
   },
   clearDisplay(game, board) {
-    game.turn = !game.turn;
+    game.turn = true;
     game.buttons.forEach((button) => (button.textContent = ""));
     game.haveWinner = false;
     board.boardPositions = new Array(9).fill("");
